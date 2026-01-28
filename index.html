@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurobud AI - Coming Soon</title>
+    <meta name="description" content="Neurobud AI LLC - The future of personalized AI tutoring. Coming soon to iOS, Android, MacOS, and Web.">
+    <style>
+        /* --- CSS VARIABLES (Emerald & White Theme) --- */
+        :root {
+            --primary-bg: #ffffff;       /* Pure White Background */
+            --text-main: #0f172a;        /* Dark Slate for Headings */
+            --text-muted: #475569;       /* Slate Grey for body text */
+            --accent-color: #10b981;     /* Emerald 500 */
+            --accent-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%); /* Emerald Gradient */
+            --button-hover: #047857;     /* Darker Green for hover */
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            flex: 1; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle Green Glow Background */
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            color: var(--text-main);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            max-width: 850px;
+            color: #1e293b;
+        }
+
+        /* Highlight text with Emerald Gradient */
+        .highlight {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        /* --- COMING SOON BADGE --- */
+        .badge {
+            background: #ecfdf5; /* Very light green */
+            border: 1px solid #d1fae5;
+            color: #059669; /* Deep emerald text */
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        /* --- EMAIL SUBSCRIPTION FORM --- */
+        .email-form {
+            display: flex;
+            gap: 0.5rem;
+            max-width: 400px;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+
+        input[type="email"] {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="email"]:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        button.btn-submit {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            background: var(--accent-gradient);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.3);
+        }
+
+        button.btn-submit:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .platform-list {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+
+        /* --- FOOTER (CRITICAL FOR D&B/APPLE) --- */
+        footer {
+            padding: 3rem 1rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.875rem;
+            color: #64748b;
+            background: #f8fafc; /* Very light grey footer */
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-link {
+            color: #64748b;
+            text-decoration: none;
+            margin-top: 1rem;
+            display: inline-block;
+            transition: color 0.2s;
+        }
+        
+        .footer-link:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .email-form { flex-direction: column; }
+            button.btn-submit { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="logo-text">Neurobud AI</div>
+        
+        <div class="badge">🚀 Coming 2026</div>
+        
+        <h1>The Future of <br> <span class="highlight">AI-Powered Learning</span></h1>
+        
+        <p class="subtitle">
+            Neurobud AI is building the next generation of personalized tutoring. 
+            Master any subject with an AI that adapts to your unique learning style.
+        </p>
+
+        <form class="email-form" onsubmit="event.preventDefault(); alert('Thank you! We will notify you when we launch.');">
+            <input type="email" placeholder="Enter your email for updates" required>
+            <button class="btn-submit" type="submit">Notify Me</button>
+        </form>
+
+        <p class="platform-list">
+            Coming soon to iOS, Android, MacOS & Web
+        </p>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p><strong>&copy; 2026 Neurobud AI LLC.</strong> All rights reserved.</p>
+            <p>30 N Gould St, Ste R, Sheridan, WY 82801</p>
+            <p>Contact: <a href="mailto:bilal.shahid@neurobud.ai" style="color: inherit; text-decoration: none;">bilal.shahid@neurobud.ai</a></p>
+            
+            <div>
+                <a href="#" class="footer-link">Privacy Policy</a> &bull; 
+                <a href="#" class="footer-link">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
