@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Neurobud AI</title>
+    <meta name="description" content="How Neurobud AI collects, uses, and protects your data. Covers student data, AI usage, analytics, push notifications, and purchases.">
+    <style>
+        :root {
+            --primary-bg: #ffffff;
+            --surface: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-subtle: #64748b;
+            --border: #e2e8f0;
+            --accent-color: #10b981;
+            --accent-deep: #059669;
+            --accent-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --accent-soft: #ecfdf5;
+            --accent-soft-border: #d1fae5;
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            line-height: 1.65;
+            font-size: 1.0625rem;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER --- */
+        .site-header {
+            border-bottom: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: saturate(180%) blur(10px);
+            -webkit-backdrop-filter: saturate(180%) blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .brand svg { width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0; }
+
+        .brand-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        .brand-name .accent { color: var(--accent-color); }
+
+        .header-spacer { flex: 1; }
+
+        .header-back {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-subtle);
+            text-decoration: none;
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+        .header-back:hover { color: var(--accent-color); }
+
+        /* --- CONTENT --- */
+        main {
+            flex: 1;
+            max-width: 820px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 3rem 1.5rem 4rem;
+        }
+
+        .doc-badge {
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-soft-border);
+            color: var(--accent-deep);
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1.25rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+            color: #1e293b;
+        }
+
+        .last-updated {
+            color: var(--text-subtle);
+            font-size: 0.95rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .intro {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin: 2.75rem 0 1rem;
+            padding-top: 0.5rem;
+            color: var(--text-main);
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 1.75rem 0 0.6rem;
+            color: var(--text-main);
+        }
+
+        p { margin-bottom: 1rem; color: var(--text-muted); }
+
+        strong { color: var(--text-main); font-weight: 650; }
+
+        ul, ol { margin: 0 0 1.25rem 1.35rem; color: var(--text-muted); }
+        li { margin-bottom: 0.5rem; padding-left: 0.25rem; }
+
+        a { color: var(--accent-deep); text-decoration: none; font-weight: 600; }
+        a:hover { text-decoration: underline; }
+
+        /* Callout box */
+        .callout {
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-soft-border);
+            border-radius: 14px;
+            padding: 1.25rem 1.5rem;
+            margin: 1.75rem 0;
+        }
+        .callout p:last-child { margin-bottom: 0; }
+        .callout strong { color: var(--accent-deep); }
+
+        /* Data table */
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--border); border-radius: 14px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 480px; }
+        th, td { text-align: left; padding: 0.85rem 1.1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+        th { background: var(--surface); font-weight: 700; color: var(--text-main); font-size: 0.9rem; }
+        tr:last-child td { border-bottom: none; }
+        td { color: var(--text-muted); }
+        td strong { color: var(--text-main); }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 3rem 1.5rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.875rem;
+            color: var(--text-subtle);
+            background: var(--surface);
+            text-align: center;
+        }
+        .footer-content { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.4rem; }
+        .footer-links { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 0; justify-content: center; align-items: center; }
+        .footer-links a { color: var(--text-subtle); font-weight: 600; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--accent-color); text-decoration: underline; }
+        .footer-sep { color: #cbd5e1; margin: 0 0.75rem; }
+        .footer-content a[href^="mailto"] { color: inherit; font-weight: 400; }
+
+        @media (max-width: 600px) {
+            body { font-size: 1rem; }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.3rem; }
+            main { padding: 2rem 1.25rem 3rem; }
+            .intro { font-size: 1.05rem; }
+            .footer-sep { margin: 0 0.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/">
+                <svg viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="1024" height="1024" fill="#0F172A"/>
+                    <path d="M456 316C456.001 303.115 453.037 290.403 447.338 278.846C441.64 267.29 433.359 257.2 423.137 249.356C412.915 241.512 401.026 236.124 388.388 233.61C375.751 231.097 362.705 231.524 350.259 234.859C337.813 238.194 326.301 244.347 316.614 252.843C306.927 261.338 299.324 271.949 294.393 283.853C289.463 295.757 287.337 308.636 288.18 321.493C289.023 334.351 292.813 346.842 299.256 358" stroke="white" stroke-width="53.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M288.084 319.5C271.626 323.732 256.346 331.653 243.402 342.665C230.459 353.676 220.191 367.488 213.376 383.056C206.561 398.623 203.377 415.537 204.067 432.517C204.757 449.496 209.301 466.097 217.356 481.06" stroke="white" stroke-width="53.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M288 680C263.346 679.999 239.381 671.863 219.822 656.854C200.263 641.845 186.202 620.802 179.821 596.988C173.44 573.174 175.095 547.92 184.529 525.142C193.963 502.365 210.65 483.336 232 471.008" stroke="white" stroke-width="53.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M456 680C455.984 695.309 452.829 710.452 446.731 724.494C440.633 738.536 431.721 751.179 420.545 761.641C409.37 772.104 396.168 780.165 381.755 785.325C367.342 790.486 352.024 792.637 336.747 791.645C321.471 790.654 306.559 786.541 292.934 779.561C279.309 772.581 267.26 762.882 257.53 751.063C247.8 739.243 240.597 725.555 236.365 710.843C232.133 696.13 230.962 680.707 232.924 665.524" stroke="white" stroke-width="53.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M724.744 358C731.187 346.842 734.977 334.351 735.82 321.493C736.663 308.636 734.537 295.757 729.607 283.853C724.676 271.949 717.073 261.338 707.386 252.843C697.699 244.347 686.187 238.194 673.741 234.859C661.295 231.524 648.249 231.097 635.612 233.61C622.974 236.124 611.085 241.512 600.863 249.356C590.641 257.2 582.36 267.29 576.662 278.846C570.963 290.403 567.999 303.115 568 316" stroke="white" stroke-width="53.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M735.916 319.5C752.374 323.732 767.654 331.653 780.598 342.665C793.541 353.676 803.809 367.488 810.624 383.056C817.44 398.623 820.623 415.537 819.933 432.517C819.244 449.496 814.699 466.097 806.644 481.06" stroke="white" stroke-width="53.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M736 680C760.654 679.999 784.619 671.863 804.178 656.854C823.737 641.845 837.798 620.802 844.179 596.988C850.56 573.174 848.905 547.92 839.471 525.142C830.037 502.365 813.35 483.336 792 471.008" stroke="white" stroke-width="53.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M791.076 665.524C793.038 680.707 791.867 696.13 787.635 710.843C783.403 725.555 776.2 739.243 766.47 751.063C756.74 762.882 744.691 772.581 731.066 779.561C717.441 786.541 702.529 790.654 687.253 791.645C671.976 792.637 656.658 790.486 642.245 785.325C627.832 780.165 614.63 772.104 603.455 761.641C592.279 751.179 583.367 738.536 577.269 724.494C571.171 710.452 568.016 695.309 568 680" stroke="white" stroke-width="53.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M512 624V536" stroke="#10B981" stroke-width="28" stroke-linecap="round"/>
+                    <path d="M512 536C512 536 424 496 424 400C482.667 426.667 512 472 512 536Z" fill="#10B981"/>
+                    <path d="M512 536C512 536 600 496 600 400C541.333 426.667 512 472 512 536Z" fill="#10B981"/>
+                </svg>
+                <span class="brand-name">neuro<span class="accent">bud</span>.ai</span>
+            </a>
+            <div class="header-spacer"></div>
+            <a class="header-back" href="/">&larr; Back to home</a>
+        </div>
+    </header>
+
+    <main>
+        <span class="doc-badge">Privacy Policy</span>
+        <h1>Privacy Policy</h1>
+        <p class="last-updated">Last updated: July 10, 2026</p>
+
+        <p class="intro">
+            Neurobud AI LLC (&ldquo;Neurobud AI,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) builds a personalized AI tutoring
+            application for students, parents, and educators. This Privacy Policy explains what information we collect,
+            how we use it, who we share it with, and the choices and rights you have. It applies to our mobile and
+            desktop apps (iOS, Android, macOS, Windows) and our website at neurobud.ai (together, the &ldquo;Service&rdquo;).
+        </p>
+
+        <div class="callout">
+            <p><strong>Short version:</strong> We collect the information needed to run a tutoring service &mdash; your
+            account details, your learning profile and progress, the messages you exchange with the AI tutor, and
+            purchase records. We do not sell your personal information. We do not serve third-party advertising.
+            You can delete your account and associated data from within the app at any time.</p>
+        </div>
+
+        <h2>1. Who This Policy Applies To</h2>
+        <p>
+            The Service supports several types of users: <strong>independent students</strong> (age 13 and older),
+            <strong>parents</strong> who manage accounts and profiles for their children, and
+            <strong>children under 13</strong>, who may use a limited, no-account guest mode or a
+            parent-managed account. Different sections of this policy apply depending on which type of user you are.
+            Children's privacy is addressed specifically in Section 8.
+        </p>
+
+        <h2>2. Information We Collect</h2>
+
+        <h3>2.1 Information you provide</h3>
+        <ul>
+            <li><strong>Account information:</strong> email address and authentication credentials, created through
+                Amazon Cognito or through Sign in with Apple or Google.</li>
+            <li><strong>Profile and learning information:</strong> name or display name, role (student, parent), age or
+                grade level, country, curriculum, subjects, interests, and learning preferences you enter during
+                onboarding.</li>
+            <li><strong>Parent-provided child information:</strong> if you are a parent, the profiles, names, ages,
+                grade levels, and learning preferences you set up for your children.</li>
+            <li><strong>AI tutoring content:</strong> the questions, messages, answers, and voice input you send to the
+                AI tutor, and the lessons and responses generated for you.</li>
+            <li><strong>Support communications:</strong> information you provide when you contact us for support.</li>
+        </ul>
+
+        <h3>2.2 Information collected automatically</h3>
+        <ul>
+            <li><strong>Usage and progress data:</strong> lessons started and completed, mastery and performance data,
+                interaction counts, and study activity used to personalize tutoring and track progress.</li>
+            <li><strong>Device information:</strong> device model, operating system, app version, and language, used
+                for compatibility and diagnostics.</li>
+            <li><strong>Push notification tokens:</strong> a device token used to deliver notifications, if you enable
+                them.</li>
+            <li><strong>Crash and diagnostic data:</strong> error and crash reports to help us find and fix bugs.</li>
+        </ul>
+
+        <h3>2.3 Purchase information</h3>
+        <p>
+            When you buy a subscription or interaction pack, the purchase is processed by the Apple App Store or Google
+            Play. We (and our subscription provider, RevenueCat) receive a purchase receipt, transaction identifier, and
+            subscription status. <strong>We never receive or store your full credit-card number or payment
+            credentials</strong> &mdash; those are handled by Apple or Google.
+        </p>
+
+        <h2>3. How We Use Your Information</h2>
+        <ul>
+            <li>To create and manage your account and profiles.</li>
+            <li>To provide AI tutoring, generate lessons, and personalize learning to your level and preferences.</li>
+            <li>To track and display learning progress, mastery, and performance analytics.</li>
+            <li>To process subscriptions and interaction purchases and manage your entitlements.</li>
+            <li>To send push notifications you have enabled (such as study reminders), which you can turn off at any
+                time.</li>
+            <li>To keep the Service safe &mdash; including applying safety filters to AI tutoring interactions.</li>
+            <li>To diagnose problems, improve reliability, and develop new features.</li>
+            <li>To comply with legal obligations and enforce our Terms of Service.</li>
+        </ul>
+
+        <h2>4. AI Tutoring and Your Content</h2>
+        <p>
+            The AI tutor is powered by Google's Gemini models. To generate responses, the messages and questions you
+            send to the tutor &mdash; along with relevant learning-profile context &mdash; are transmitted to Google's
+            AI services for processing. We apply safety filters to tutoring interactions to reduce the risk of
+            inappropriate content.
+        </p>
+        <p>
+            We use your tutoring content to operate and improve the personalization of the Service. We do not use it to
+            serve advertising, and we do not sell it. Google processes this content as our service provider under its
+            applicable terms; we do not permit our providers to use your content to train their own general-purpose
+            models beyond what is necessary to deliver the Service.
+        </p>
+
+        <h2>5. How We Share Information</h2>
+        <p>We do not sell your personal information. We share it only in these limited circumstances:</p>
+
+        <h3>5.1 Service providers (sub-processors)</h3>
+        <p>We rely on trusted third parties to operate the Service. Each processes data only as needed to provide its function:</p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Provider</th><th>Purpose</th><th>Data involved</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Amazon Web Services</strong> (Amplify, Cognito, storage, database)</td>
+                        <td>Authentication, account and profile storage, learning data, backend hosting</td>
+                        <td>Account, profile, progress, and app data</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Google (Gemini AI)</strong></td>
+                        <td>Generating AI tutoring responses and lessons</td>
+                        <td>Tutoring messages and learning-profile context</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Google Firebase</strong></td>
+                        <td>Crash reporting (Crashlytics) and push notifications (FCM)</td>
+                        <td>Diagnostic data and push notification tokens</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RevenueCat</strong></td>
+                        <td>Subscription and purchase management and receipt validation</td>
+                        <td>Purchase receipts, transaction IDs, and subscription status</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Apple App Store / Google Play</strong></td>
+                        <td>Processing payments for subscriptions and purchases</td>
+                        <td>Payment and transaction data (handled by Apple/Google)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>5.2 Legal and safety</h3>
+        <p>
+            We may disclose information if required by law, subpoena, or legal process, or when we believe in good faith
+            that disclosure is necessary to protect the rights, safety, or property of our users, the public, or
+            Neurobud AI.
+        </p>
+
+        <h3>5.3 Business transfers</h3>
+        <p>
+            If Neurobud AI is involved in a merger, acquisition, or sale of assets, your information may be transferred
+            as part of that transaction. We will notify you of any change in ownership or use of your personal
+            information.
+        </p>
+
+        <h2>6. Data Retention</h2>
+        <p>
+            We retain your personal information for as long as your account is active or as needed to provide the
+            Service. When you delete your account, we delete or anonymize your associated personal data, including your
+            profile and learning data, and remove your push notification tokens, except where we are required to retain
+            certain records (such as transaction records) to comply with legal, accounting, or tax obligations.
+        </p>
+
+        <h2>7. Your Rights and Choices</h2>
+        <ul>
+            <li><strong>Access and update:</strong> You can view and update your profile information within the app.</li>
+            <li><strong>Account deletion:</strong> You can delete your account and associated data directly from within
+                the app (Settings &rarr; Delete Account). This action is permanent.</li>
+            <li><strong>Push notifications:</strong> You can disable notifications in the app or in your device
+                settings.</li>
+            <li><strong>Regional rights:</strong> Depending on where you live (for example, the EU/UK under GDPR, or
+                California under the CCPA/CPRA), you may have additional rights to access, correct, delete, or port your
+                data, and to object to or restrict certain processing. To exercise these rights, contact us at
+                <a href="mailto:bilal.shahid@neurobud.ai">bilal.shahid@neurobud.ai</a>.</li>
+        </ul>
+
+        <h2>8. Children's Privacy</h2>
+        <div class="callout">
+            <p><strong>The Service is not directed to children under 13 for the purpose of creating independent
+            accounts.</strong> We do not knowingly collect personal information from a child under 13 without verifiable
+            parental consent.</p>
+        </div>
+        <p>
+            We structure access for younger users as follows:
+        </p>
+        <ul>
+            <li><strong>Independent accounts require users to be 13 or older.</strong> During sign-up, users indicate
+                their age. Users under 13 are not permitted to create an independent cloud account.</li>
+            <li><strong>Guest mode for younger users.</strong> A user under 13 who does not have a parent-managed
+                account can use a limited guest/trial mode. In guest mode we do not create a cloud account, do not
+                require an email, do not register push notification tokens, and do not retain personal learning history
+                in our backend.</li>
+            <li><strong>Parent-managed accounts.</strong> A parent may create and manage a profile for their child. In
+                this case, the parent provides the information and consents to its collection and use for the purpose of
+                providing tutoring to their child.</li>
+        </ul>
+        <p>
+            If you are a parent or guardian and believe your child under 13 has provided us with personal information
+            without your consent, please contact us at <a href="mailto:bilal.shahid@neurobud.ai">bilal.shahid@neurobud.ai</a>
+            and we will delete it. Where a parent-managed account is used, the parent may review, update, or request
+            deletion of their child's information at any time.
+        </p>
+
+        <h2>9. Data Security</h2>
+        <p>
+            We use industry-standard measures to protect your information, including encryption in transit, access
+            controls, and reputable infrastructure providers. No method of transmission or storage is completely secure,
+            so we cannot guarantee absolute security, but we work to protect your data and to promptly address any
+            issues.
+        </p>
+
+        <h2>10. International Data Transfers</h2>
+        <p>
+            We are based in the United States, and our service providers may process and store data in the United States
+            and other countries. If you use the Service from outside the United States, you understand that your
+            information may be transferred to and processed in countries whose data-protection laws may differ from those
+            in your country. Where required, we use appropriate safeguards for such transfers.
+        </p>
+
+        <h2>11. Changes to This Policy</h2>
+        <p>
+            We may update this Privacy Policy from time to time. When we make material changes, we will update the
+            &ldquo;Last updated&rdquo; date above and, where appropriate, provide additional notice within the app. Your
+            continued use of the Service after changes take effect constitutes acceptance of the updated policy.
+        </p>
+
+        <h2>12. Contact Us</h2>
+        <p>
+            If you have questions about this Privacy Policy or your data, please contact us:
+        </p>
+        <p>
+            <strong>Neurobud AI LLC</strong><br>
+            30 N Gould St, Ste R, Sheridan, WY 82801, USA<br>
+            Email: <a href="mailto:bilal.shahid@neurobud.ai">bilal.shahid@neurobud.ai</a>
+        </p>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p><strong>&copy; 2026 Neurobud AI LLC.</strong> All rights reserved.</p>
+            <p>30 N Gould St, Ste R, Sheridan, WY 82801</p>
+            <p>Contact: <a href="mailto:bilal.shahid@neurobud.ai">bilal.shahid@neurobud.ai</a></p>
+            <div class="footer-links">
+                <a href="/privacy">Privacy Policy</a>
+                <span class="footer-sep">&bull;</span>
+                <a href="/terms">Terms of Service</a>
+                <span class="footer-sep">&bull;</span>
+                <a href="/help">Help</a>
+                <span class="footer-sep">&bull;</span>
+                <a href="/about">About</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

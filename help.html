@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help &amp; Support — Neurobud AI</title>
+    <meta name="description" content="Help, FAQs, and support for Neurobud AI. Learn about accounts, subscriptions, account deletion, guest mode, and how to contact us.">
+    <style>
+        :root {
+            --primary-bg: #ffffff;
+            --surface: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-subtle: #64748b;
+            --border: #e2e8f0;
+            --accent-color: #10b981;
+            --accent-deep: #059669;
+            --accent-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --accent-soft: #ecfdf5;
+            --accent-soft-border: #d1fae5;
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: var(--font-main);
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            line-height: 1.65;
+            font-size: 1.0625rem;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .site-header {
+            border-bottom: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: saturate(180%) blur(10px);
+            -webkit-backdrop-filter: saturate(180%) blur(10px);
+            position: sticky; top: 0; z-index: 10;
+        }
+        .header-inner { max-width: 820px; margin: 0 auto; padding: 0.9rem 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+        .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--text-main); }
+        .brand svg { width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0; }
+        .brand-name { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+        .brand-name .accent { color: var(--accent-color); }
+        .header-spacer { flex: 1; }
+        .header-back { font-size: 0.9rem; font-weight: 600; color: var(--text-subtle); text-decoration: none; transition: color 0.2s; white-space: nowrap; }
+        .header-back:hover { color: var(--accent-color); }
+        main { flex: 1; max-width: 820px; width: 100%; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+        .doc-badge {
+            background: var(--accent-soft); border: 1px solid var(--accent-soft-border); color: var(--accent-deep);
+            padding: 0.35rem 0.9rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; display: inline-block; margin-bottom: 1.25rem;
+        }
+        h1 { font-size: 2.5rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 0.75rem; color: #1e293b; }
+        .intro { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 2.5rem; line-height: 1.6; }
+        h2 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; margin: 2.5rem 0 1.25rem; color: var(--text-main); }
+        p { margin-bottom: 1rem; color: var(--text-muted); }
+        strong { color: var(--text-main); font-weight: 650; }
+        a { color: var(--accent-deep); text-decoration: none; font-weight: 600; }
+        a:hover { text-decoration: underline; }
+        ol, ul { margin: 0 0 1rem 1.35rem; color: var(--text-muted); }
+        li { margin-bottom: 0.4rem; }
+
+        /* FAQ accordion (details/summary — no JS needed) */
+        .faq { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 0.85rem; background: #fff; }
+        .faq summary {
+            cursor: pointer; list-style: none; padding: 1.1rem 1.35rem;
+            font-weight: 650; font-size: 1.05rem; color: var(--text-main);
+            display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+            transition: background 0.15s;
+        }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary:hover { background: var(--surface); }
+        .faq summary::after {
+            content: "+"; font-size: 1.5rem; font-weight: 400; color: var(--accent-color);
+            line-height: 1; flex-shrink: 0; transition: transform 0.2s;
+        }
+        .faq[open] summary::after { content: "\2013"; }
+        .faq[open] summary { border-bottom: 1px solid var(--border); }
+        .faq-body { padding: 1.1rem 1.35rem 1.25rem; }
+        .faq-body p:last-child { margin-bottom: 0; }
+
+        /* Contact card */
+        .contact-card {
+            background: var(--accent-soft); border: 1px solid var(--accent-soft-border);
+            border-radius: 16px; padding: 1.75rem; margin-top: 1rem; text-align: center;
+        }
+        .contact-card h3 { font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.5rem; }
+        .contact-card p { color: var(--text-muted); margin-bottom: 1.25rem; }
+        .contact-btn {
+            display: inline-block; background: var(--accent-gradient); color: #fff;
+            padding: 0.75rem 1.75rem; border-radius: 10px; font-weight: 600; text-decoration: none;
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.3); transition: transform 0.1s, opacity 0.2s;
+        }
+        .contact-btn:hover { opacity: 0.92; transform: translateY(-1px); text-decoration: none; }
+
+        footer { padding: 3rem 1.5rem; border-top: 1px solid var(--border); font-size: 0.875rem; color: var(--text-subtle); background: var(--surface); text-align: center; }
+        .footer-content { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.4rem; }
+        .footer-links { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 0; justify-content: center; align-items: center; }
+        .footer-links a { color: var(--text-subtle); font-weight: 600; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--accent-color); text-decoration: underline; }
+        .footer-sep { color: #cbd5e1; margin: 0 0.75rem; }
+        .footer-content a[href^="mailto"] { color: inherit; font-weight: 400; }
+        @media (max-width: 600px) {
+            body { font-size: 1rem; }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.25rem; }
+            main { padding: 2rem 1.25rem 3rem; }
+            .intro { font-size: 1.05rem; }
+            .footer-sep { margin: 0 0.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/">
+                <svg viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="1024" height="1024" fill="#0F172A"/>
+                    <path d="M456 316C456.001 303.115 453.037 290.403 447.338 278.846C441.64 267.29 433.359 257.2 423.137 249.356C412.915 241.512 401.026 236.124 388.388 233.61C375.751 231.097 362.705 231.524 350.259 234.859C337.813 238.194 326.301 244.347 316.614 252.843C306.927 261.338 299.324 271.949 294.393 283.853C289.463 295.757 287.337 308.636 288.18 321.493C289.023 334.351 292.813 346.842 299.256 358" stroke="white" stroke-width="53.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M288.084 319.5C271.626 323.732 256.346 331.653 243.402 342.665C230.459 353.676 220.191 367.488 213.376 383.056C206.561 398.623 203.377 415.537 204.067 432.517C204.757 449.496 209.301 466.097 217.356 481.06" stroke="white" stroke-width="53.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M288 680C263.346 679.999 239.381 671.863 219.822 656.854C200.263 641.845 186.202 620.802 179.821 596.988C173.44 573.174 175.095 547.92 184.529 525.142C193.963 502.365 210.65 483.336 232 471.008" stroke="white" stroke-width="53.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M456 680C455.984 695.309 452.829 710.452 446.731 724.494C440.633 738.536 431.721 751.179 420.545 761.641C409.37 772.104 396.168 780.165 381.755 785.325C367.342 790.486 352.024 792.637 336.747 791.645C321.471 790.654 306.559 786.541 292.934 779.561C279.309 772.581 267.26 762.882 257.53 751.063C247.8 739.243 240.597 725.555 236.365 710.843C232.133 696.13 230.962 680.707 232.924 665.524" stroke="white" stroke-width="53.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M724.744 358C731.187 346.842 734.977 334.351 735.82 321.493C736.663 308.636 734.537 295.757 729.607 283.853C724.676 271.949 717.073 261.338 707.386 252.843C697.699 244.347 686.187 238.194 673.741 234.859C661.295 231.524 648.249 231.097 635.612 233.61C622.974 236.124 611.085 241.512 600.863 249.356C590.641 257.2 582.36 267.29 576.662 278.846C570.963 290.403 567.999 303.115 568 316" stroke="white" stroke-width="53.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M735.916 319.5C752.374 323.732 767.654 331.653 780.598 342.665C793.541 353.676 803.809 367.488 810.624 383.056C817.44 398.623 820.623 415.537 819.933 432.517C819.244 449.496 814.699 466.097 806.644 481.06" stroke="white" stroke-width="53.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M736 680C760.654 679.999 784.619 671.863 804.178 656.854C823.737 641.845 837.798 620.802 844.179 596.988C850.56 573.174 848.905 547.92 839.471 525.142C830.037 502.365 813.35 483.336 792 471.008" stroke="white" stroke-width="53.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M791.076 665.524C793.038 680.707 791.867 696.13 787.635 710.843C783.403 725.555 776.2 739.243 766.47 751.063C756.74 762.882 744.691 772.581 731.066 779.561C717.441 786.541 702.529 790.654 687.253 791.645C671.976 792.637 656.658 790.486 642.245 785.325C627.832 780.165 614.63 772.104 603.455 761.641C592.279 751.179 583.367 738.536 577.269 724.494C571.171 710.452 568.016 695.309 568 680" stroke="white" stroke-width="53.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M512 624V536" stroke="#10B981" stroke-width="28" stroke-linecap="round"/>
+                    <path d="M512 536C512 536 424 496 424 400C482.667 426.667 512 472 512 536Z" fill="#10B981"/>
+                    <path d="M512 536C512 536 600 496 600 400C541.333 426.667 512 472 512 536Z" fill="#10B981"/>
+                </svg>
+                <span class="brand-name">neuro<span class="accent">bud</span>.ai</span>
+            </a>
+            <div class="header-spacer"></div>
+            <a class="header-back" href="/">&larr; Back to home</a>
+        </div>
+    </header>
+
+    <main>
+        <span class="doc-badge">Help &amp; Support</span>
+        <h1>Help &amp; Support</h1>
+        <p class="intro">
+            Answers to common questions about using Neurobud AI. If you can't find what you need, we're just an
+            email away &mdash; see the contact section at the bottom.
+        </p>
+
+        <h2>Getting Started</h2>
+
+        <details class="faq">
+            <summary>What is Neurobud AI?</summary>
+            <div class="faq-body">
+                <p>Neurobud AI is a personalized AI tutoring app. It teaches subjects across your curriculum with an AI
+                tutor that adapts to your level, tracks your progress, and helps you master topics at your own pace.
+                It's available on iOS, Android, macOS, Windows, and the web.</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>Who can use the app?</summary>
+            <div class="faq-body">
+                <p>Independent accounts are for users 13 and older. Parents can create and manage profiles for their
+                children. Younger users without a parent-managed account can explore a limited guest mode without
+                creating an account.</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>What is guest mode?</summary>
+            <div class="faq-body">
+                <p>Guest mode lets you try the tutor without creating an account. In guest mode we don't require an
+                email, don't create a cloud account, and don't store your learning history on our servers. It's a way to
+                start learning right away &mdash; and it's the mode we offer to users under 13. You can create a full
+                account later to save your progress across devices.</p>
+            </div>
+        </details>
+
+        <h2>Accounts &amp; Privacy</h2>
+
+        <details class="faq">
+            <summary>How do I delete my account?</summary>
+            <div class="faq-body">
+                <p>You can permanently delete your account and its associated data from within the app:</p>
+                <ol>
+                    <li>Open the app and go to <strong>Settings</strong>.</li>
+                    <li>Scroll to <strong>Delete Account</strong>.</li>
+                    <li>Confirm when prompted.</li>
+                </ol>
+                <p>This removes your profile and learning data and unregisters your device from notifications. The
+                action is permanent and cannot be undone. Certain records we're legally required to keep (such as
+                transaction records) may be retained as described in our <a href="/privacy">Privacy Policy</a>.</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>What data does the app collect?</summary>
+            <div class="faq-body">
+                <p>We collect the information needed to run the tutoring service: your account and profile details, your
+                learning progress, the messages you exchange with the AI tutor, and purchase records. We don't sell your
+                data and we don't show third-party ads. Full details are in our <a href="/privacy">Privacy Policy</a>.</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>Is the AI tutor safe for students?</summary>
+            <div class="faq-body">
+                <p>We apply safety filters to tutoring interactions to reduce the risk of inappropriate content. The AI
+                is an educational aid, and like all AI it can occasionally make mistakes, so we encourage students and
+                parents to verify important information. If you ever encounter a problem, please report it to us using
+                the contact details below.</p>
+            </div>
+        </details>
+
+        <h2>Subscriptions &amp; Billing</h2>
+
+        <details class="faq">
+            <summary>How do subscriptions work?</summary>
+            <div class="faq-body">
+                <p>Subscriptions unlock additional tutoring interactions and features. They renew automatically at the
+                price and interval shown at purchase, unless you turn off auto-renewal at least 24 hours before the
+                current period ends. You can also buy one-time interaction packs without a subscription.</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>How do I cancel my subscription?</summary>
+            <div class="faq-body">
+                <p>Subscriptions are managed through the app store you purchased from:</p>
+                <ul>
+                    <li><strong>iOS / macOS:</strong> Open <strong>Settings &rarr; your name &rarr; Subscriptions</strong>
+                        (or the App Store &rarr; account &rarr; Subscriptions) and manage Neurobud AI there.</li>
+                    <li><strong>Android:</strong> Open the <strong>Google Play Store &rarr; Menu &rarr; Subscriptions</strong>
+                        and select Neurobud AI.</li>
+                </ul>
+                <p>Note that deleting the app does not cancel your subscription.</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>How do I restore a purchase?</summary>
+            <div class="faq-body">
+                <p>If you reinstalled the app or switched devices, open the subscription screen in the app and tap
+                <strong>Restore Purchases</strong>. Your active subscription and purchases will be restored to your
+                account.</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>Can I get a refund?</summary>
+            <div class="faq-body">
+                <p>Refunds for App Store and Google Play purchases are handled directly by Apple and Google under their
+                refund policies. Request a refund through your app store account. If you believe you were charged in
+                error, contact us and we'll help where we can.</p>
+            </div>
+        </details>
+
+        <h2>Notifications &amp; Troubleshooting</h2>
+
+        <details class="faq">
+            <summary>How do I turn notifications on or off?</summary>
+            <div class="faq-body">
+                <p>You can manage notifications in the app's settings, or in your device's system settings under the
+                Neurobud AI app. Notifications are optional and used for things like study reminders.</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>The app isn't working correctly. What should I do?</summary>
+            <div class="faq-body">
+                <p>Try closing and reopening the app, checking your internet connection, and making sure you're on the
+                latest version. If the problem continues, email us with your device model and a description of what
+                happened, and we'll investigate.</p>
+            </div>
+        </details>
+
+        <h2>Contact Us</h2>
+        <div class="contact-card">
+            <h3>Still need help?</h3>
+            <p>We're happy to help with anything not covered above &mdash; support, billing, privacy, or feedback.</p>
+            <a class="contact-btn" href="mailto:bilal.shahid@neurobud.ai">Email Support</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p><strong>&copy; 2026 Neurobud AI LLC.</strong> All rights reserved.</p>
+            <p>30 N Gould St, Ste R, Sheridan, WY 82801</p>
+            <p>Contact: <a href="mailto:bilal.shahid@neurobud.ai">bilal.shahid@neurobud.ai</a></p>
+            <div class="footer-links">
+                <a href="/privacy">Privacy Policy</a>
+                <span class="footer-sep">&bull;</span>
+                <a href="/terms">Terms of Service</a>
+                <span class="footer-sep">&bull;</span>
+                <a href="/help">Help</a>
+                <span class="footer-sep">&bull;</span>
+                <a href="/about">About</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
